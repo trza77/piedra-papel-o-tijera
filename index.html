@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingeniería de Datos e IA - Piedra, Papel o Tijera</title>
+    <style>
+        :root {
+            --bg-main: #070a12;
+            --bg-card: #0f172a;
+            --bg-terminal: #05070c;
+            --cyan: #00f0ff;
+            --green: #00ff66;
+            --red: #ff3366;
+            --orange: #ff9900;
+            --text-gray: #64748b;
+            --text-light: #f8fafc;
+            --usb-green: #00e676;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            margin: 0;
+            padding: 15px 25px;
+            box-sizing: border-box;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo { font-size: 1.6rem; }
+
+        .title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            border: 1px solid var(--usb-green);
+            color: var(--usb-green);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            background-color: rgba(0, 230, 118, 0.08);
+        }
+
+        .header-right {
+            display: flex;
+            gap: 35px;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-box span { display: block; text-align: right; }
+        .stat-value { font-size: 1.1rem; font-weight: bold; color: var(--cyan); }
+
+        /* --- DASHBOARD --- */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background-color: var(--bg-card);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .panel-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* --- CAMPO DE PRUEBAS --- */
+        .game-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            color: #ff79c6;
+            margin: 10px 0 5px 0;
+        }
+
+        .game-subtitle {
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+        }
+
+        .options-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .btn-game {
+            background-color: #1e293b;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            width: 85px;
+            height: 85px;
+            font-size: 2.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-game:hover {
+            transform: scale(1.1);
+            background-color: #334155;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-game.selected {
+            border-color: var(--cyan);
+            background-color: #1e293b;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Enfrentamiento VS */
+        .vs-container {
+            background-color: #0b1329;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 30px 20px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+        }
+
+        .vs-battlefield {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .vs-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .vs-choice {
+            font-size: 2.5rem;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s;
+        }
+
+        .vs-divider {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--orange);
+            background: rgba(255, 153, 0, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 153, 0, 0.2);
+        }
+
+        /* --- ANIMACIÓN DE SUSPENSO (SHAKE Y PARPADEO) --- */
+        @keyframes shuffleEffect {
+            0% { opacity: 0.3; transform: scale(0.9) translateY(-2px); }
+            50% { opacity: 1; transform: scale(1.1) translateY(2px); }
+            100% { opacity: 0.3; transform: scale(0.9) translateY(-2px); }
+        }
+
+        .suspense-active .vs-choice {
+            animation: shuffleEffect 0.15s infinite alternate;
+            color: var(--text-gray);
+        }
+
+        .vs-result {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--cyan);
+            text-align: center;
+            min-height: 32px;
+        }
+
+        /* Footer del panel (Botón Azulito) */
+        .panel-footer {
+            margin-top: auto;
+            padding-top: 25px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action-reset {
+            background-color: transparent;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+
+        .btn-action-reset:hover {
+            background-color: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .score-row { display: flex; gap: 12px; }
+        .score-pill {
+            background-color: #0b1329;
+            border: 1px solid #1e293b;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+        .score-pill span { color: var(--text-light); font-weight: bold; margin-left: 6px; }
+
+        /* --- VISUALIZADOR DE LÓGICA --- */
+        .meta-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            background-color: var(--bg-terminal);
+            border: 1px solid #1e293b;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .metric-item { font-size: 0.7rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 0.5px; }
+        .metric-item div { font-size: 0.95rem; font-weight: bold; color: var(--green); margin-top: 4px; }
+
+        .code-window {
+            background-color: #181824;
+            border: 1px solid #282a36;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .code-topbar {
+            background-color: #212130;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid #282a36;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #6272a4;
+        }
+
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot-r { background-color: #ff5555; }
+        .dot-y { background-color: #ffb86c; }
+        .dot-g { background-color: #50fa7b; }
+        .code-topbar span { margin-left: 12px; }
+
+        .code-container {
+            max-height: 380px;
+            overflow-y: auto;
+        }
+
+        pre {
+            margin: 0;
+            padding: 18px;
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #f8f8f2;
+        }
+
+        .kw { color: #ff79c6; }
+        .str { color: #f1fa8c; }
+        .bi { color: #8be9fd; }
+        .fn { color: #50fa7b; }
+
+        .terminal {
+            background-color: var(--bg-terminal);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 18px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            min-height: 115px;
+            box-sizing: border-box;
+        }
+
+        .term-title { color: #475569; font-size: 0.75rem; margin-bottom: 10px; text-transform: uppercase; }
+        .term-line { margin: 5px 0; color: #94a3b8; }
+        .term-cyan { color: var(--cyan); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <span class="logo">🤖</span>
+            <span class="title">Ingeniería de Datos e IA</span>
+            <span class="badge">UNIVERSIDAD SIMÓN BOLÍVAR</span>
+        </div>
+        <div class="header-right">
+            <div class="stat-box">
+                <span>Torneos Ganados</span>
+                <span class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+                <span>Nivel Actual</span>
+                <span class="stat-value" style="color: var(--cyan);">Ingeniero Junior</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard">
+        
+        <div class="panel">
+            <div class="panel-title">Campo de Pruebas</div>
+
+            <h1 class="game-title">Piedra, Papel o Tijera</h1>
+            <p class="game-subtitle">Selecciona tu jugada para empezar:</p>
+
+            <div class="options-container">
+                <button class="btn-game" id="btn-piedra" onclick="iniciarCombate('piedra')">🪨</button>
+                <button class="btn-game" id="btn-papel" onclick="iniciarCombate('papel')">📄</button>
+                <button class="btn-game" id="btn-tijera" onclick="iniciarCombate('tijera')">✂️</button>
+            </div>
+
+            <div class="vs-container" id="vs-wrapper">
+                <div class="vs-battlefield">
+                    <div class="vs-side">
+                        <div>Tu elección</div>
+                        <div class="vs-choice" id="player-choice-slot">-</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="vs-side">
+                        <div>Computadora</div>
+                        <div class="vs-choice" id="cpu-choice-slot">-</div>
+                    </div>
+                </div>
+                <div class="vs-result" id="game-status-text">¡Suerte! 🎮</div>
+            </div>
+
+            <div class="panel-footer">
+                <button class="btn-action-reset" onclick="reiniciarEntorno()">Reiniciar Sistema</button>
+                <div class="score-row">
+                    <div class="score-pill">Jugador: <span id="lbl-p-win">0</span></div>
+                    <div class="score-pill">IA: <span id="lbl-cpu-win">0</span></div>
+                    <div class="score-pill">Empates: <span id="lbl-draws">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Visualizador de Lógica (Tiempo Real)</div>
+
+            <div class="meta-metrics">
+                <div class="metric-item">Nodos explorados <div id="m-nodes">1</div></div>
+                <div class="metric-item">Tiempo de respuesta <div id="m-time">0 ms</div></div>
+                <div class="metric-item">Algoritmo <div id="m-algo" style="color: var(--cyan);">Aleatorio</div></div>
+            </div>
+
+            <div class="code-window">
+                <div class="code-topbar">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                    <span>juego.py</span>
+                </div>
+                <div class="code-container">
+                    <pre><code><span class="kw">import</span> random
+
+opciones = [<span class="str">"piedra"</span>, <span class="str">"papel"</span>, <span class="str">"tijera"</span>]
+jugador = <span class="bi">input</span>().strip().lower()
+cpu = random.<span class="fn">choice</span>(opciones)
+
+<span class="kw">if</span> jugador == cpu:
+    <span class="bi">print</span>(<span class="str">"Empate! 🤝"</span>)
+<span class="kw">elif</span> (jugador == <span class="str">"piedra"</span> <span class="kw">and</span> cpu == <span class="str">"tijera"</span>) <span class="kw">or \</span>
+     (jugador == <span class="str">"papel"</span> <span class="kw">and</span> cpu == <span class="str">"piedra"</span>) <span class="kw">or \</span>
+     (jugador == <span class="str">"tijera"</span> <span class="kw">and</span> cpu == <span class="str">"papel"</span>):
+    <span class="bi">print</span>(<span class="str">"Ganaste! 🎉"</span>)
+<span class="kw">else</span>:
+    <span class="bi">print</span>(<span class="str">"Perdiste! 😅"</span>)</code></pre>
+                </div>
+            </div>
+
+            <div class="terminal">
+                <div class="term-title">Terminal de Procesos IA</div>
+                <div id="terminal-log">
+                    <div class="term-line">> [INFO] Sistema en espera. Listo para ejecutar hilos de decisión...</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let playerWins = 0;
+        let cpuWins = 0;
+        let draws = 0;
+        let rondas = 0;
+
+        const icons = { 'piedra': '🪨', 'papel': '📄', 'tijera': '✂️' };
+        const shuffleIcons = ['🪨', '📄', '✂️'];
+
+        function iniciarCombate(userChoice) {
+            rondas++;
+            
+            // Highlight botón seleccionado
+            document.querySelectorAll('.btn-game').forEach(b => b.classList.remove('selected'));
+            document.getElementById(`btn-${userChoice}`).classList.add('selected');
+
+            const container = document.getElementById('vs-wrapper');
+            const pSlot = document.getElementById('player-choice-slot');
+            const cSlot = document.getElementById('cpu-choice-slot');
+            const resultContainer = document.getElementById('game-status-text');
+            const logBox = document.getElementById('terminal-log');
+
+            // 1. Activar fase de suspenso
+            container.classList.add('suspense-active');
+            resultContainer.textContent = "Calculando jugada...";
+            resultContainer.style.color = "var(--text-gray)";
+            
+            // Efecto visual rápido de barajado
+            let interval = setInterval(() => {
+                pSlot.textContent = shuffleIcons[Math.floor(Math.random() * 3)];
+                cSlot.textContent = shuffleIcons[Math.floor(Math.random() * 3)];
+            }, 70);
+
+            // 2. Detener suspenso tras 500ms y dar veredicto real
+            setTimeout(() => {
+                clearInterval(interval);
+                container.classList.remove('suspense-active');
+
+                // Lógica real
+                const options = ['piedra', 'papel', 'tijera'];
+                const cpuChoice = options[Math.floor(Math.random() * options.length)];
+
+                pSlot.textContent = icons[userChoice];
+                cSlot.textContent = icons[cpuChoice];
+
+                let mensaje = "";
+
+                if (userChoice === cpuChoice) {
+                    mensaje = "¡Empate! 🤝";
+                    resultContainer.style.color = "var(--orange)";
+                    draws++;
+                    document.getElementById('lbl-draws').textContent = draws;
+                } else if (
+                    (userChoice === 'piedra' && cpuChoice === 'tijera') ||
+                    (userChoice === 'papel' && cpuChoice === 'piedra') ||
+                    (userChoice === 'tijera' && cpuChoice === 'papel')
+                ) {
+                    mensaje = "¡Ganaste! 🎉";
+                    resultContainer.style.color = "var(--green)";
+                    playerWins++;
+                    document.getElementById('lbl-p-win').textContent = playerWins;
+                } else {
+                    mensaje = "¡Perdiste! 😅";
+                    resultContainer.style.color = "var(--red)";
+                    cpuWins++;
+                    document.getElementById('lbl-cpu-win').textContent = cpuWins;
+                }
+
+                resultContainer.textContent = mensaje;
+
+                // Actualizar Métricas
+                document.getElementById('m-nodes').textContent = "1";
+                document.getElementById('m-time').textContent = Math.floor(Math.random() * 4 + 2) + " ms";
+
+                // Terminal Log
+                logBox.innerHTML = `
+                    <div class="term-line"><span class="term-cyan">> [RONDA ${rondas}] Lógica procesada con éxito</span></div>
+                    <div class="term-line">→ Jugador mandó: ${userChoice.toUpperCase()}</div>
+                    <div class="term-line">→ random.choice() retornó: ${cpuChoice.toUpperCase()}</div>
+                    <div class="term-line" style="color: ${resultContainer.style.color}">→ Condición evaluada: ${mensaje}</div>
+                `;
+            }, 500);
+        }
+
+        function reiniciarEntorno() {
+            playerWins = 0; cpuWins = 0; draws = 0; rondas = 0;
+
+            document.getElementById('lbl-p-win').textContent = "0";
+            document.getElementById('lbl-cpu-win').textContent = "0";
+            document.getElementById('lbl-draws').textContent = "0";
+            
+            document.getElementById('player-choice-slot').textContent = "-";
+            document.getElementById('cpu-choice-slot').textContent = "-";
+            
+            const resultContainer = document.getElementById('game-status-text');
+            resultContainer.textContent = "¡Suerte! 🎮";
+            resultContainer.style.color = "var(--cyan)";
+
+            document.getElementById('m-nodes').textContent = "1";
+            document.getElementById('m-time').textContent = "0 ms";
+
+            document.querySelectorAll('.btn-game').forEach(b => b.classList.remove('selected'));
+            document.getElementById('terminal-log').innerHTML = `
+                <div class="term-line">> [INFO] Sistema en espera. Listo para ejecutar hilos de decisión...</div>
+            `;
+        }
+    </script>
+</body>
+</html>
